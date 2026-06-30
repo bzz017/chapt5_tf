@@ -29,23 +29,11 @@ class DynamicTfBroadcaster(Node):
         transform_bottle.transform.rotation.z = q_bottle[2]  # 子坐标系在父坐标系中的旋转偏移, z轴旋转0度
         transform_bottle.transform.rotation.w = q_bottle[3]  # 子坐标系在父坐标系中的旋转偏移, w轴旋转0度
         self.dynamic_broadcaster.sendTransform(transform_bottle)  # 发布变换
-        self.get_logger().info(f"==============Published TF: camera_link -> bottle_link==============="+f"{transform_bottle}")
-
-        # # camera_link -> bottle_link
-        # transform_bottle = TransformStamped()
-        # transform_bottle.header.stamp = self.get_clock().now().to_msg()
-        # transform_bottle.header.frame_id = "camera_link"
-        # transform_bottle.child_frame_id = "bottle_link"
-        # transform_bottle.transform.translation.x = 0.2
-        # transform_bottle.transform.translation.y = 0.3
-        # transform_bottle.transform.translation.z = 0.5
-        # q_bottle = quaternion_from_euler(0.0, 0.0, 0.0)
-        # transform_bottle.transform.rotation.x = q_bottle[0]
-        # transform_bottle.transform.rotation.y = q_bottle[1]
-        # transform_bottle.transform.rotation.z = q_bottle[2]
-        # transform_bottle.transform.rotation.w = q_bottle[3]
-        # self.static_broadcaster.sendTransform(transform_bottle)
-        # self.get_logger().info(f"Published TF: camera_link -> bottle_link")
+        # 输出日志信息，显示发布的TF变换参数，分别输出位置x,y,z和旋转x,y z,w
+        self.get_logger().info(f"Published TF: camera_link -> bottle_link")
+        self.get_logger().info(f"  Translation: x={transform_bottle.transform.translation.x:.2f},y={transform_bottle.transform.translation.y:.2f}, z={transform_bottle.transform.translation.z:.2f}")
+        self.get_logger().info(f"  Rotation: x={transform_bottle.transform.rotation.x:.2f}, y={transform_bottle.transform.rotation.y:.2f}, z={transform_bottle.transform.rotation.z:.2f}, w={transform_bottle.transform.rotation.w:.2f}")
+        
 def main():
     rclpy.init()
     node = DynamicTfBroadcaster('dynamic_tf_broadcaster')
