@@ -1,0 +1,22 @@
+{
+    "configurations": [
+        {
+            "name": "ROS2 Humble",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/opt/ros/humble/include/**",
+                "/opt/ros/humble/share/**/include/**",
+                "/usr/include/**",
+                "/usr/lib/x86_64-linux-gnu/qt5/**",
+                "${workspaceFolder}/install/chapt5_interfaces/include/**"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/g++",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x64",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json"
+        }
+    ],
+    "version": 4
+}
